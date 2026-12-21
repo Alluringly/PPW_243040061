@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:3000/api/film/2
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"status":"Sedang Ditonton"}'
+scripts:
+  - type: afterResponse
+    code: pm.test('Status 200', function () { pm.response.to.have.status(200); });
+    language: text/javascript
+order: 7000

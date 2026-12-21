@@ -1,0 +1,10 @@
+$kind: http-request
+url: http://localhost:3000/api/film?cari=inc
+method: GET
+queryParams:
+  cari: inc
+scripts:
+  - type: afterResponse
+    code: pm.test('Status 200', function () { pm.response.to.have.status(200); });
+    language: text/javascript
+order: 2000
